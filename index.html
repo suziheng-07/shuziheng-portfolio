@@ -48,6 +48,14 @@
   --gutter: clamp(20px, 3.4vw, 58px);
   --rail-x: var(--gutter);
   --rail-line-x: 11px;
+  --rail-track-w: 20px;
+  --rail-track-half: 10px;
+  --rail-fill-w: 12px;
+  --rail-fill-half: 6px;
+  --rail-core-w: 4px;
+  --rail-core-half: 2px;
+  --rail-knob-w: 18px;
+  --rail-knob-half: 9px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --font-display: "Instrument Serif", "Noto Serif SC", "Songti SC", serif;
@@ -815,50 +823,64 @@ canvas {
 .rail__travel {
   position: absolute;
   top: 0;
-  left: calc(var(--rail-line-x) - 1.5px);
-  width: 3px;
   height: 100%;
+  border-radius: 999px;
   transform-origin: top center;
   pointer-events: none;
 }
 
 .rail__bed {
-  background: repeating-linear-gradient(
-    180deg,
-    rgba(233, 233, 224, 0.18) 0,
-    rgba(233, 233, 224, 0.18) 2px,
-    transparent 2px,
-    transparent 8px
-  );
+  z-index: 0;
+  left: calc(var(--rail-line-x) - var(--rail-track-half));
+  width: var(--rail-track-w);
+  background:
+    linear-gradient(90deg, #02060b 0%, #091520 50%, #02060b 100%);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.95),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(208, 235, 242, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.055);
 }
 
 .rail__visited {
-  width: 3px;
-  left: calc(var(--rail-line-x) - 1.5px);
-  background: linear-gradient(180deg, rgba(111, 211, 228, 0.8), color-mix(in srgb, var(--accent) 70%, white 30%));
-  opacity: 0.4;
+  z-index: 1;
+  left: calc(var(--rail-line-x) - var(--rail-fill-half));
+  width: var(--rail-fill-w);
+  background:
+    linear-gradient(
+      180deg,
+      #74dbe9 0%,
+      color-mix(in srgb, var(--accent) 56%, #74dbe9 44%) 46%,
+      color-mix(in srgb, var(--accent) 84%, white 16%) 100%
+    );
+  opacity: 0.94;
   transform: scaleY(var(--rail-progress, 0));
-  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.24);
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--accent) 42%, transparent),
+    inset 0 0 4px rgba(255, 255, 255, 0.32);
 }
 
 .rail__travel {
-  width: 3px;
-  left: calc(var(--rail-line-x) - 1.5px);
-  background: linear-gradient(180deg, transparent, var(--accent) 80%, color-mix(in srgb, var(--accent) 70%, white));
+  z-index: 2;
+  left: calc(var(--rail-line-x) - var(--rail-core-half));
+  width: var(--rail-core-w);
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.2) 46%, rgba(255, 255, 255, 0.82) 100%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
   transform: scaleY(var(--rail-progress, 0));
-  opacity: 0.95;
 }
+
 
 .rail__halo {
   position: absolute;
-  left: calc(var(--rail-line-x) - 14px);
+  left: calc(var(--rail-line-x) - var(--rail-knob-w));
   top: var(--rail-knob-y, 0px);
-  width: 28px;
-  height: 48px;
+  width: calc(var(--rail-knob-w) * 2);
+  height: calc(var(--rail-knob-w) * 2);
   border-radius: 50%;
   background: var(--accent);
-  opacity: 0.2;
-  filter: blur(12px);
+  opacity: 0.22;
+  filter: blur(13px);
   transform: translateY(-50%);
   pointer-events: none;
 }
@@ -882,16 +904,17 @@ canvas {
 
 .rail-node__dash {
   position: absolute;
-  left: calc(var(--rail-line-x) - 1px);
-  width: 8px;
+  left: calc(var(--rail-line-x) + var(--rail-track-half) + 1px);
+  width: 7px;
   height: 2px;
+  border-radius: 999px;
   background: rgba(226, 228, 232, 0.3);
   transition: width 0.55s var(--ease-out), background 0.55s;
 }
 
 .rail-node__idx {
   position: absolute;
-  left: 27px;
+  left: 37px;
   top: 50%;
   transform: translateY(-50%);
   opacity: 0.55;
@@ -901,7 +924,7 @@ canvas {
 
 .rail-node__label {
   position: absolute;
-  left: 52px;
+  left: 61px;
   top: 50%;
   transform: translateY(-50%);
   font-family: var(--font-cn-serif);
@@ -917,7 +940,7 @@ canvas {
 }
 
 .rail-node.is-past .rail-node__dash {
-  width: 12px;
+  width: 10px;
   background: color-mix(in srgb, var(--node-color) 65%, rgba(255, 255, 255, 0.4));
 }
 
@@ -926,7 +949,7 @@ canvas {
 }
 
 .rail-node.is-active .rail-node__dash {
-  width: 18px;
+  width: 14px;
   background: var(--node-color);
   box-shadow: 0 0 9px color-mix(in srgb, var(--node-color) 60%, transparent);
 }
@@ -969,29 +992,32 @@ canvas {
   --knob-ink: #6fd3e4;
   position: absolute;
   z-index: 3;
-  left: calc(var(--rail-line-x) - 10px);
+  left: calc(var(--rail-line-x) - var(--rail-knob-half));
   top: var(--rail-knob-y, 0px);
-  width: 20px;
-  height: 38px;
+  width: var(--rail-knob-w);
+  height: var(--rail-knob-w);
+  border-radius: 50%;
   transform: translateY(-50%);
   pointer-events: auto;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.48));
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.5));
   will-change: top;
 }
 
 .rail-thumb::before {
   content: "";
   position: absolute;
-  inset: -9px -7px;
-  border-radius: 8px;
+  inset: -10px;
+  border-radius: 50%;
 }
 
 .rail-thumb__edge {
   position: absolute;
-  inset: 3px -3px -3px 3px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--knob) 50%, black);
-  opacity: 0.8;
+  inset: -1px;
+  border-radius: 50%;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.25), transparent 38%),
+    color-mix(in srgb, var(--knob) 42%, #03070d);
+  opacity: 0.92;
   transition: background 0.7s ease;
 }
 
@@ -1001,14 +1027,15 @@ canvas {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: 50%;
   overflow: hidden;
   color: var(--knob-ink);
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.2), transparent 31%),
-    linear-gradient(340deg, rgba(0, 0, 0, 0.3), transparent 47%),
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.28), transparent 32%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.14), transparent 38%),
+    linear-gradient(340deg, rgba(0, 0, 0, 0.38), transparent 52%),
     var(--knob);
-  border: 1px solid color-mix(in srgb, var(--knob) 35%, rgba(255, 255, 255, 0.7));
+  border: 1px solid color-mix(in srgb, var(--knob) 34%, rgba(255, 255, 255, 0.76));
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.2),
     0 0 19px color-mix(in srgb, var(--knob) 47%, transparent),
@@ -1020,23 +1047,10 @@ canvas {
   position: relative;
   z-index: 2;
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 10.5px;
   font-style: italic;
   line-height: 1;
   transform: translate(-1px, -1px);
-}
-
-.rail-thumb__dot {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 5px;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: currentColor;
-  transform: translateX(-50%);
-  opacity: 0.7;
 }
 
 .rail-thumb__shine {
@@ -1115,14 +1129,14 @@ canvas {
   content: "";
   position: absolute;
   inset: -1px;
-  border-radius: 6px;
+  border-radius: 50%;
   border: 1px solid var(--knob);
   animation: knobStamp 0.9s var(--ease-out) forwards;
 }
 
 @keyframes knobStamp {
   0% { transform: scale(1); opacity: 0.9; }
-  100% { transform: scale(2.9, 2.4); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
 }
 
 .rail__footer {
@@ -3249,12 +3263,12 @@ html.is-scene-jump-in .chapter-ghost {
   }
 
   .rail-node__label {
-    left: 46px;
+    left: 60px;
     font-size: 8px;
   }
 
   .rail-node__idx {
-    left: 24px;
+    left: 38px;
   }
 
   .rail-node__dash {
@@ -3456,7 +3470,7 @@ html.is-scene-jump-in .chapter-ghost {
   }
 
   .rail-node__dash {
-    left: 0;
+    left: calc(var(--rail-line-x) + var(--rail-track-half) + 1px);
     width: 8px;
   }
 
@@ -3482,25 +3496,23 @@ html.is-scene-jump-in .chapter-ghost {
   .rail__travel,
   .rail__halo,
   .rail-thumb {
-    --rail-line-x: 4px;
-  }
-
-  .rail-thumb {
-    left: calc(var(--rail-line-x) - 8.5px);
-    width: 17px;
-    height: 32px;
+    --rail-line-x: 7px;
+    --rail-track-w: 14px;
+    --rail-track-half: 7px;
+    --rail-fill-w: 8px;
+    --rail-fill-half: 4px;
+    --rail-core-w: 3px;
+    --rail-core-half: 1.5px;
+    --rail-knob-w: 14px;
+    --rail-knob-half: 7px;
   }
 
   .rail-thumb__mono {
-    font-size: 12.5px;
+    font-size: 9px;
   }
 
   .rail-thumb__edge {
-    inset: 3px -3px -3px 3px;
-  }
-
-  .rail-thumb__dot {
-    bottom: 4px;
+    inset: -1px;
   }
 
   .rail-thumb__tip {
@@ -5637,7 +5649,6 @@ html.is-low-power .atmosphere__bloom {
             <span class="rail-thumb__face">
               <span class="rail-thumb__shine"></span>
               <span class="rail-thumb__mono">S</span>
-              <span class="rail-thumb__dot"></span>
             </span>
             <span class="rail-thumb__tip">
               <strong>返回名片</strong>
