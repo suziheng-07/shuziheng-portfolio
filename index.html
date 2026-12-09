@@ -4986,6 +4986,198 @@ html.is-scene-jump-in .chapter-ghost {
 }
 
 
+
+/* ============================================================
+   PROJECT 03 · ZHITU CASE NOTE
+   ============================================================ */
+
+.note-card--zhitu {
+  padding: 6% 6.6% 6.8%;
+}
+
+.note-card--zhitu .note-rule {
+  height: 7.5%;
+}
+
+.note-card--zhitu .note-head {
+  padding-bottom: 2.4%;
+}
+
+.note-card--zhitu .note-title {
+  margin-top: 4.4%;
+}
+
+.note-card--zhitu .note-kicker {
+  font-size: clamp(6.4px, 1.9cqw, 8.4px);
+  letter-spacing: 0.11em;
+}
+
+.note-card--zhitu .note-title h2 > span {
+  font-size: clamp(27px, 9.4cqw, 44px);
+}
+
+.note-card--zhitu .note-title h2 em {
+  font-size: clamp(29px, 9.9cqw, 46px);
+}
+
+.note-card--zhitu .zhitu-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0;
+  max-width: 100%;
+  min-height: 0;
+  margin-top: 4.8%;
+}
+
+.note-card--zhitu .zhitu-lead {
+  margin: 0;
+  font-family: var(--font-cn-serif);
+  font-size: clamp(11px, 3.05cqw, 14px);
+  line-height: 1.62;
+  letter-spacing: 0.018em;
+  color: color-mix(in srgb, currentColor 84%, transparent);
+}
+
+.zhitu-points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 2.4%;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.zhitu-point {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr);
+  gap: 0.55em;
+  padding: 2.35% 0 2.25%;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+}
+
+.zhitu-point__index {
+  padding-top: 1px;
+  font-family: var(--font-mono);
+  font-size: clamp(5.6px, 1.35cqw, 7.4px);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, currentColor 48%, transparent);
+}
+
+.zhitu-point__body {
+  min-width: 0;
+}
+
+.zhitu-point__body strong {
+  display: block;
+  font-family: var(--font-cn-serif);
+  font-size: clamp(9.2px, 2.45cqw, 12px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+  color: color-mix(in srgb, currentColor 95%, transparent);
+}
+
+.zhitu-point__body p {
+  margin: 3px 0 0;
+  font-family: var(--font-cn-serif);
+  font-size: clamp(8.4px, 2.15cqw, 10.5px);
+  line-height: 1.48;
+  letter-spacing: 0.012em;
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+.note-tags--zhitu {
+  gap: 4px;
+  margin-top: 2.4%;
+}
+
+.note-card--zhitu .note-tags span {
+  padding: 3px 7px;
+  font-size: clamp(7px, 1.8cqw, 8.4px);
+  letter-spacing: 0.05em;
+}
+
+.zhitu-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 3%;
+  padding-top: 2.6%;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  font-family: var(--font-mono);
+  font-size: clamp(6px, 1.72cqw, 7.8px);
+  line-height: 1.55;
+  color: color-mix(in srgb, currentColor 54%, transparent);
+}
+
+.zhitu-meta em {
+  display: inline-block;
+  width: 4.2em;
+  margin-right: 0.45em;
+  font-style: normal;
+  color: color-mix(in srgb, currentColor 34%, transparent);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 720px) {
+  .note-card--zhitu {
+    padding: 6.2% 6.8% 7%;
+  }
+
+  .note-card--zhitu .note-title {
+    margin-top: 4%;
+  }
+
+  .note-card--zhitu .note-kicker {
+    font-size: 6.8px;
+    letter-spacing: 0.08em;
+  }
+
+  .note-card--zhitu .note-title h2 > span {
+    font-size: 11.2cqw;
+  }
+
+  .note-card--zhitu .note-title h2 em {
+    font-size: 11.7cqw;
+  }
+
+  .note-card--zhitu .zhitu-copy {
+    margin-top: 4%;
+  }
+
+  .note-card--zhitu .zhitu-lead {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .note-card--zhitu .zhitu-copy {
+    margin-top: 3%;
+  }
+
+  .note-card--zhitu .note-title {
+    margin-top: 3%;
+  }
+
+  .note-card--zhitu .note-foot {
+    margin-top: 4%;
+    padding-top: 2.4%;
+  }
+
+  .note-tags--zhitu {
+    margin-top: 3%;
+  }
+
+  .zhitu-points,
+  .zhitu-meta {
+    display: none;
+  }
+
+  .note-tags--zhitu {
+    margin-top: 4%;
+  }
+}
+
 /* Compact layout: hide secondary case-note modules only when the page
    switches to the stacked portrait layout. Landscape desktops keep the
    full note at every window size. */
@@ -5007,6 +5199,16 @@ html.is-scene-jump-in .chapter-ghost {
 
   .is-compact .note-card--webgl .webgl-summary {
     font-size: 2.55cqw;
+    line-height: 1.55;
+  }
+
+  .is-compact .note-card--zhitu .zhitu-points,
+  .is-compact .note-card--zhitu .zhitu-meta {
+    display: none;
+  }
+
+  .is-compact .note-card--zhitu .zhitu-lead {
+    font-size: 2.5cqw;
     line-height: 1.55;
   }
 }
@@ -5993,7 +6195,7 @@ html.is-low-power .atmosphere__bloom {
           <div class="hover" data-tilt>
             <div class="card-edge" style="--edge:#0D2685" aria-hidden="true"></div>
             <div class="proximity-glow" aria-hidden="true"></div>
-            <article class="card note-card" data-tone="light" style="--note:#1B45D6; --note-deep:#0C238C; --note-ink:#F0F2ED; --note-rgb:27,69,214;">
+            <article class="card note-card note-card--zhitu" data-tone="light" style="--note:#1B45D6; --note-deep:#0C238C; --note-ink:#F0F2ED; --note-rgb:27,69,214;">
               <div class="card-grain" aria-hidden="true"></div>
               <div class="note-rule" aria-hidden="true"></div>
               <div class="note-orbit" aria-hidden="true"></div>
@@ -6003,12 +6205,46 @@ html.is-low-power .atmosphere__bloom {
                 <span>2026 <em>/ 03</em></span>
               </header>
               <div class="note-title">
-                <span class="note-kicker">AI 职业规划 · 多轮智能体</span>
+                <span class="note-kicker">浙江省服务外包竞赛 · 蚂蚁百宝箱赛题作品</span>
                 <h2><span>职途</span><em>ZHITU</em></h2>
               </div>
-              <div class="note-copy">
-                <p>一个会思考、会追问的职业规划智能体。把画像、趋势、路径、计划、训练与反馈串成一条连续的对话，让每次建议都有上下文。</p>
-                <div class="note-tags"><span>智能体设计</span><span>六环闭环</span><span>多轮对话</span></div>
+              <div class="note-copy zhitu-copy">
+                <p class="zhitu-lead">基于阿里 Agent 开发平台，在两周独自黑客松里用 <strong>Vibe coding</strong> 完成。产品亮点是<strong>人情味</strong>与 <strong>MBTI 蒸馏</strong>：通过长期对话和主动提问持续丰富用户画像，再把画像、职业路径与行动任务串成一条有上下文的长线陪伴。</p>
+                <div class="zhitu-points">
+                  <div class="zhitu-point">
+                    <span class="zhitu-point__index">01</span>
+                    <div class="zhitu-point__body">
+                      <strong>画像与 MBTI 蒸馏</strong>
+                      <p>通过长期对话与主动提问持续补全画像，从 MBTI 等多个维度蒸馏用户特征。</p>
+                    </div>
+                  </div>
+                  <div class="zhitu-point">
+                    <span class="zhitu-point__index">02</span>
+                    <div class="zhitu-point__body">
+                      <strong>路径与长期任务</strong>
+                      <p>从多维画像推导职业规划路径，拆解为长期方向与短期提升任务。</p>
+                    </div>
+                  </div>
+                  <div class="zhitu-point">
+                    <span class="zhitu-point__index">03</span>
+                    <div class="zhitu-point__body">
+                      <strong>安全与工具调用</strong>
+                      <p>代码级关键词拦截、提示词过滤与工具调用规则，兼顾安全性与流畅度。</p>
+                    </div>
+                  </div>
+                  <div class="zhitu-point">
+                    <span class="zhitu-point__index">04</span>
+                    <div class="zhitu-point__body">
+                      <strong>人情味系统提示词</strong>
+                      <p>用完整的系统提示词让 Agent 不只规划职业，也能理解情绪、安慰人。</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="note-tags note-tags--zhitu"><span>智能体设计</span><span>用户画像</span><span>MBTI 蒸馏</span><span>安全策略</span></div>
+                <div class="zhitu-meta">
+                  <span><em>ROLE</em> 独立开发 · 产品 / 提示词 / 安全</span>
+                  <span><em>BUILD</em> 2 周黑客松 · Vibe Coding</span>
+                </div>
               </div>
               <footer class="note-foot">
                 <span class="note-foot__index">03</span>
